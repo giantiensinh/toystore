@@ -1,0 +1,17 @@
+Terminal 1 — Backend:
+
+cd toystore-backend
+npm run dev
+
+
+Terminal 2 — Admin Web:
+
+cd toystore-admin
+npm run dev
+
+Tài khoản admin: admin@toystore.com / admin123
+
+
+chạy mobile app:
+cd toystore-mobile
+npx expo start

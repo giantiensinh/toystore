@@ -1,0 +1,85 @@
+### Test Products API
+
+### 1. Get all products (public)
+GET http://localhost:3000/api/v1/products
+Content-Type: application/json
+
+### 2. Get products with filters
+GET http://localhost:3000/api/v1/products?page=1&limit=10&search=lego
+Content-Type: application/json
+
+### 3. Get product by ID (public)
+GET http://localhost:3000/api/v1/products/1
+Content-Type: application/json
+
+### 4. Login as admin (get token first)
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@toystore.com",
+  "password": "admin123"
+}
+
+### 5. Create product (admin only) - Replace {{token}} with actual token
+POST http://localhost:3000/api/v1/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "categoryId": 1,
+  "name": "LEGO Creator Expert",
+  "description": "Advanced LEGO building set for expert builders",
+  "price": 299.99,
+  "stockQuantity": 50
+}
+
+### 6. Update product (admin only)
+PUT http://localhost:3000/api/v1/products/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Updated LEGO Creator Expert",
+  "price": 349.99,
+  "stockQuantity": 45
+}
+
+### 7. Upload product image (admin only)
+POST http://localhost:3000/api/v1/products/1/images
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="image"; filename="product.jpg"
+Content-Type: image/jpeg
+
+< ./test-image.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="isPrimary"
+
+true
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 8. Get admin products list (admin only)
+GET http://localhost:3000/api/v1/admin/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### 9. Soft delete product (admin only)
+DELETE http://localhost:3000/api/v1/products/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### 10. Test validation - invalid price
+POST http://localhost:3000/api/v1/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "categoryId": 1,
+  "name": "Invalid Product",
+  "description": "This should fail",
+  "price": -10,
+  "stockQuantity": 50
+}

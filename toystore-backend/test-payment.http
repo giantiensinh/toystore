@@ -1,0 +1,39 @@
+### Test Payment Mock Endpoint
+
+# First, login to get a token
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+### Create an order (requires valid cart items)
+POST http://localhost:3000/api/v1/orders
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "shippingAddress": "123 Nguyen Hue, Q1, TP.HCM"
+}
+
+### Process mock payment for order
+POST http://localhost:3000/api/v1/payment/mock
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "orderId": 1
+}
+
+### Expected Response (after 1-2 second delay):
+# {
+#   "success": true,
+#   "data": {
+#     "transactionId": "MOCK-1713000000-1",
+#     "status": "success",
+#     "amount": 350000
+#   },
+#   "message": "Thanh toán thành công"
+# }

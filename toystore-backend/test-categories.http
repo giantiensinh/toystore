@@ -1,0 +1,58 @@
+### Test Categories API
+
+### 1. Get all categories (Public endpoint)
+GET http://localhost:3000/api/v1/categories
+
+### 2. Get category by ID (Public endpoint)
+GET http://localhost:3000/api/v1/categories/1
+
+### 3. Login as admin to get token
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@toystore.com",
+  "password": "admin123"
+}
+
+### 4. Create new category (Admin only)
+POST http://localhost:3000/api/v1/categories
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Đồ chơi giáo dục",
+  "description": "Các loại đồ chơi giúp phát triển trí tuệ cho trẻ em",
+  "imageUrl": "https://example.com/educational-toys.jpg"
+}
+
+### 5. Update category (Admin only)
+PUT http://localhost:3000/api/v1/categories/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Xe mô hình cập nhật",
+  "description": "Mô tả đã được cập nhật"
+}
+
+### 6. Delete category (Admin only)
+DELETE http://localhost:3000/api/v1/categories/4
+Authorization: Bearer {{token}}
+
+### 7. Test unauthorized access (should return 401)
+POST http://localhost:3000/api/v1/categories
+Content-Type: application/json
+
+{
+  "name": "Unauthorized Category"
+}
+
+### 8. Test non-admin access (should return 403)
+POST http://localhost:3000/api/v1/categories
+Content-Type: application/json
+Authorization: Bearer {{user_token}}
+
+{
+  "name": "User Category"
+}

@@ -1,0 +1,79 @@
+### Test Orders API
+
+@baseUrl = http://localhost:3000/api/v1
+@userToken = 
+@adminToken = 
+
+### 1. Register a test user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "testuser@example.com",
+  "password": "password123",
+  "phone": "0901234567"
+}
+
+### 2. Login as test user
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "password123"
+}
+
+### 3. Get categories
+GET {{baseUrl}}/categories
+
+### 4. Get products
+GET {{baseUrl}}/products?page=1&limit=10
+
+### 5. Add item to cart
+POST {{baseUrl}}/cart/items
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### 6. Get cart
+GET {{baseUrl}}/cart
+Authorization: Bearer {{userToken}}
+
+### 7. Create order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "shippingAddress": "123 Main Street, City, Country"
+}
+
+### 8. Get user's orders
+GET {{baseUrl}}/orders
+Authorization: Bearer {{userToken}}
+
+### 9. Get order detail
+GET {{baseUrl}}/orders/1
+Authorization: Bearer {{userToken}}
+
+### 10. Admin: List all orders
+GET {{baseUrl}}/orders/admin/list?page=1&limit=20&status=pending
+Authorization: Bearer {{adminToken}}
+
+### 11. Admin: Update order status
+PUT {{baseUrl}}/orders/1/status
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "status": "paid"
+}
+
+### 12. Admin: Filter orders by date range
+GET {{baseUrl}}/orders/admin/list?startDate=2024-01-01&endDate=2024-12-31
+Authorization: Bearer {{adminToken}}
